@@ -262,16 +262,8 @@ def _crypto_sim_active_strategy_limit_error(user_id: Any) -> Optional[str]:
 # (_sim_plans_list_response / _sim_my_plan_response), so field shape/behavior
 # can't drift between the NSE and crypto versions the way the plan-resolution
 # helpers above once did.
-@router.get("/subscription/plans")
-def crypto_subscription_plans() -> list[dict[str, Any]]:
-    """Public — no auth. Crypto plan catalogue only, never user-specific data."""
-    return _sim_plans_list_response(SIM_PRODUCT_CRYPTO)
-
-
-@router.get("/subscription/my-plan")
-def crypto_subscription_my_plan(current_user: dict = Depends(app_auth.require_current_user)) -> dict[str, Any]:
-    user_id = _resolve_sim_user_id(current_user)
-    return _sim_my_plan_response(user_id, SIM_PRODUCT_CRYPTO)
+# (GET /subscription/plans and /subscription/my-plan for crypto are served by the shared plans router —
+# algo-2_0/shared/plans/router.py, mounted in api.py and scanner_main.py — same paths, one copy.)
 
 
 def _crypto_sim_advanced_strategies(user_id: Any) -> list[dict]:
